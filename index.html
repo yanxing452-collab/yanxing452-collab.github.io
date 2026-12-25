@@ -143,6 +143,82 @@
       .star-mark.lit{ animation:starLit .5s ease; }
       @keyframes starLit{ 40%{ transform:translate(-50%,-50%) scale(1.45) rotate(18deg);} }
 
+      .goals{ margin-top:14px; }
+      .goals-head{ font-size:13px; font-weight:700; color:var(--muted); letter-spacing:.14em; margin-bottom:8px; }
+      .goal-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+      .goal-chip{
+        display:inline-flex; align-items:center; gap:7px; padding:5px 12px 5px 6px;
+        border-radius:999px; background:var(--board-bg); border:1.5px solid var(--panel-border);
+        font-size:13.5px; font-weight:900; font-variant-numeric:tabular-nums;
+      }
+      .goal-chip .gicon{
+        width:28px; height:28px; border-radius:50%; display:grid; place-items:center; flex:none;
+        border:2px solid rgba(255,255,255,.92); box-shadow:0 2px 6px rgba(52,96,160,.22);
+      }
+      .goal-chip .gicon svg{ width:86%; height:86%; }
+      .goal-chip.done{ background:linear-gradient(135deg,#d8f7ec,#b2ecd8); color:#0c6b52; border-color:#7fd8bd; }
+      @media (prefers-color-scheme: dark){ .goal-chip.done{ background:rgba(20,90,70,.55); color:#9df0d2; border-color:rgba(127,216,189,.5);} }
+      .reset-btn{
+        margin-top:12px; appearance:none; cursor:pointer; font-family:inherit;
+        background:none; border:none; color:var(--muted); font-size:12.5px; font-weight:700;
+        padding:6px 2px; text-decoration:underline; text-underline-offset:3px;
+      }
+      /* ---------- level tree (christmas tree map) ---------- */
+      .tree-modal{
+        position:fixed; inset:0; z-index:80; display:grid; place-items:center; padding:16px;
+        background:rgba(14,32,68,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px);
+      }
+      .tree-modal.hidden{ display:none; }
+      .tree-card{
+        width:min(100%,440px); max-height:calc(100dvh - 32px); overflow-y:auto; overscroll-behavior:contain;
+        background:var(--panel); border:2px solid var(--panel-border); border-radius:28px;
+        box-shadow:var(--shadow); padding:20px 18px 16px; text-align:center;
+        animation:cardIn .45s cubic-bezier(.2,1.5,.4,1);
+      }
+      .tree-card h2{ font-family:"ZCOOL KuaiLe",sans-serif; font-weight:400; margin:0; font-size:30px; letter-spacing:.06em; }
+      .tree-summary{ margin:6px 0 2px; color:var(--muted); font-weight:700; font-size:13.5px; }
+      .tree-summary b{ color:var(--ink); font-variant-numeric:tabular-nums; }
+      .tree-stage{ position:relative; width:min(100%,360px); margin:4px auto 0; aspect-ratio:36/46; }
+      .tree-stage > svg{ position:absolute; inset:0; width:100%; height:100%; }
+      .tree-node{
+        position:absolute; transform:translate(-50%,-50%); z-index:3;
+        width:52px; height:52px; border-radius:50%; cursor:pointer; padding:0;
+        border:2.5px solid rgba(255,255,255,.95); color:#fff; font-family:inherit;
+        display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+        box-shadow:0 6px 14px rgba(20,60,40,.35), inset 0 -6px 10px rgba(0,0,0,.16), inset 0 4px 6px rgba(255,255,255,.45);
+        transition:transform .14s ease;
+      }
+      .tree-node::before{
+        content:""; position:absolute; top:-9px; left:50%; transform:translateX(-50%);
+        width:10px; height:8px; border-radius:3px 3px 0 0;
+        background:linear-gradient(180deg,#ffe9a8,#f0a832); border:1.5px solid rgba(255,255,255,.85);
+      }
+      .tree-node .lnum{ font-family:"ZCOOL KuaiLe",sans-serif; font-size:19px; line-height:1; text-shadow:0 1px 3px rgba(0,0,0,.35); font-variant-numeric:tabular-nums; }
+      .tree-node .lstars{ font-size:9.5px; letter-spacing:.14em; line-height:1.25; color:rgba(255,255,255,.45); text-shadow:0 1px 2px rgba(0,0,0,.3); }
+      .tree-node .lstars .on{ color:#ffe066; }
+      .tree-node.cleared{ background:radial-gradient(circle at 32% 28%, #ffb3c2, var(--pink) 58%, var(--pink-deep)); }
+      .tree-node.cleared:nth-of-type(odd){ background:radial-gradient(circle at 32% 28%, #ffe29a, var(--gold) 58%, #fb8500); }
+      .tree-node.open{ background:radial-gradient(circle at 32% 28%, #a8f0d1, var(--mint) 58%, #1a9e7f); }
+      .tree-node.current{
+        background:radial-gradient(circle at 32% 28%, #a8e6ff, var(--blue) 58%, #2f6fd0);
+        animation:nodePulse 1.5s ease-in-out infinite; z-index:4;
+      }
+      @keyframes nodePulse{
+        0%,100%{ transform:translate(-50%,-50%) scale(1); box-shadow:0 0 0 3px #fff, 0 0 0 6px var(--gold), 0 8px 18px rgba(74,144,226,.55); }
+        50%{ transform:translate(-50%,-56%) scale(1.1); box-shadow:0 0 0 3px #fff, 0 0 0 9px rgba(255,183,3,.55), 0 12px 24px rgba(74,144,226,.65); }
+      }
+      .tree-node.locked{
+        background:radial-gradient(circle at 32% 28%, #b9c9de, #7e97b5 60%, #5d7ba3);
+        opacity:.62; cursor:default; filter:saturate(.35);
+      }
+      .tree-node:not(.locked):hover{ transform:translate(-50%,-58%) scale(1.1); }
+      .tree-node.current:hover{ transform:translate(-50%,-58%) scale(1.13); }
+      .tree-node:not(.locked):active{ transform:translate(-50%,-50%) scale(.94); }
+      .tree-node svg{ width:20px; height:20px; }
+      .tree-legend{ display:flex; justify-content:center; gap:16px; flex-wrap:wrap; margin-top:8px; font-size:12.5px; font-weight:700; color:var(--muted); }
+      .tree-legend .sw{ display:inline-block; width:13px; height:13px; border-radius:50%; margin-right:5px; vertical-align:-2px; border:1.5px solid rgba(255,255,255,.9); box-shadow:0 2px 5px rgba(52,96,160,.3); }
+      .tree-note{ font-size:12.5px; color:var(--muted); font-weight:500; margin:10px 0 0; line-height:1.6; }
+      .btn-tree{ background:linear-gradient(135deg,#2fae6e,#1f8f52); }
       .btn-grid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:18px; }
       .btn{
         appearance:none; border:2px solid rgba(255,255,255,.85); cursor:pointer;
@@ -162,7 +238,9 @@
         border-radius:999px; padding:1px 8px; font-variant-numeric:tabular-nums;
       }
       .btn-hint .count{ color:#9a6200; }
-      .btn-row{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+      .btn-row{ display:grid; grid-template-columns:1.15fr 1fr 1fr; gap:10px; margin-top:10px; }
+      .btn-row .btn{ font-size:13.5px; padding:11px 3px; gap:4px; white-space:nowrap; }
+      .btn-row .btn svg{ width:17px; height:17px; }
       .btn-ghost{
         background:var(--panel); color:var(--ink); border:2px solid var(--panel-border);
         box-shadow:0 4px 12px rgba(52,96,160,.14);
@@ -274,6 +352,18 @@
       @keyframes shakeX{ 20%{ transform:translateX(-4px);} 45%{ transform:translateX(4px);} 70%{ transform:translateX(-3px);} 90%{ transform:translateX(2px);} }
       .tile.spinning .tile-inner{ animation:spinTile .5s ease; }
       @keyframes spinTile{ 50%{ transform:scale(.55) rotate(180deg);} 100%{ transform:scale(1) rotate(360deg);} }
+      .ice{
+        position:absolute; inset:-2px; border-radius:26%; z-index:2; pointer-events:none;
+        background:linear-gradient(140deg, rgba(214,244,255,.62), rgba(130,205,255,.34) 55%, rgba(190,235,255,.55));
+        border:2.5px solid rgba(255,255,255,.95);
+        box-shadow:inset 0 0 0 2px rgba(140,210,255,.45), inset 0 -6px 10px rgba(90,170,240,.35);
+      }
+      .ice svg{ width:100%; height:100%; }
+      .ice.deep{ background:linear-gradient(140deg, rgba(190,235,255,.85), rgba(105,190,250,.55) 55%, rgba(170,225,255,.8)); }
+      .tile.cracking .tile-inner{ animation:crackShake .32s ease; }
+      @keyframes crackShake{ 20%{ transform:translate(-2px,1px) rotate(-2deg);} 45%{ transform:translate(2px,-1px) rotate(2deg);} 70%{ transform:translate(-2px,0);} 90%{ transform:translate(1px,0);} }
+      .board-frame.quake{ animation:quake .45s ease; }
+      @keyframes quake{ 20%{ transform:translate(-4px,2px);} 40%{ transform:translate(4px,-2px);} 60%{ transform:translate(-3px,-1px);} 80%{ transform:translate(2px,1px);} }
 
       .particle{ position:absolute; z-index:30; border-radius:50%; pointer-events:none; }
       .beam{ position:absolute; z-index:25; pointer-events:none; border-radius:999px;
@@ -308,8 +398,8 @@
         background:rgba(24,48,88,.88); color:#fff; font-weight:700; font-size:14.5px;
         padding:9px 18px; border-radius:999px; border:1.5px solid rgba(255,255,255,.5);
         box-shadow:0 10px 24px rgba(10,30,70,.35); opacity:0; pointer-events:none;
-        transition:opacity .25s ease, transform .25s ease; white-space:nowrap; max-width:94%;
-        overflow:hidden; text-overflow:ellipsis;
+        transition:opacity .25s ease, transform .25s ease; max-width:92%; width:max-content;
+        text-align:center; line-height:1.45;
       }
       .toast.show{ opacity:1; transform:translate(-50%,0); }
 
@@ -317,14 +407,14 @@
       .overlay{
         position:absolute; inset:0; z-index:50; border-radius:30px;
         background:rgba(20,42,80,.42); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
-        display:grid; place-items:center; padding:18px;
-        opacity:1; transition:opacity .3s ease;
+        display:grid; place-items:center; padding:14px;
+        opacity:1; transition:opacity .3s ease; overflow-y:auto; overscroll-behavior:contain;
       }
       .overlay.hidden{ display:none; }
       .overlay-card{
-        width:min(100%,400px); text-align:center; color:var(--ink);
+        width:min(100%,400px); margin:auto; text-align:center; color:var(--ink);
         background:var(--panel); border:2px solid var(--panel-border); border-radius:28px;
-        box-shadow:var(--shadow); padding:26px 24px 24px;
+        box-shadow:var(--shadow); padding:20px 22px 18px;
         animation:cardIn .45s cubic-bezier(.2,1.5,.4,1);
       }
       @keyframes cardIn{ from{ transform:scale(.8) translateY(22px); opacity:0; } }
@@ -359,8 +449,8 @@
         border:2px solid var(--panel-border); background:transparent; color:var(--muted);
         font-family:inherit; font-weight:900; font-size:15px;
       }
-      .end-stars{ display:flex; justify-content:center; gap:10px; margin:14px 0 2px; }
-      .end-stars svg{ width:56px; height:56px; }
+      .end-stars{ display:flex; justify-content:center; gap:10px; margin:10px 0 2px; }
+      .end-stars svg{ width:48px; height:48px; }
       .end-stars .st{ fill:#c9d9ee; stroke:#fff; stroke-width:1.4; }
       .end-stars .lit .st{ fill:var(--gold); }
       .end-stars .lit{ animation:starDrop .55s cubic-bezier(.2,1.6,.4,1) backwards; }
@@ -414,7 +504,7 @@
       <aside class="panel" aria-label="游戏状态">
         <div class="panel-top">
           <span class="level-pill" id="levelPill">第 1 关</span>
-          <span class="best">本局最佳 <b id="bestScore">0</b></span>
+          <span class="best">历史最佳 <b id="bestScore">0</b></span>
         </div>
         <div class="score-row">
           <div>
@@ -433,10 +523,14 @@
           </div>
           <div class="progress" role="progressbar" aria-label="目标进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
             <div class="progress-fill" id="progressFill"></div>
-            <span class="star-mark" id="star1" style="left:58.8%"></span>
-            <span class="star-mark" id="star2" style="left:79.4%"></span>
+            <span class="star-mark" id="star1" style="left:62.5%"></span>
+            <span class="star-mark" id="star2" style="left:81.3%"></span>
             <span class="star-mark" id="star3" style="left:97%"></span>
           </div>
+        </div>
+        <div class="goals">
+          <div class="goals-head">收集目标</div>
+          <div class="goal-chips" id="goalChips"></div>
         </div>
         <div class="btn-grid">
           <button class="btn btn-hint" id="hintBtn" type="button">
@@ -449,6 +543,10 @@
           </button>
         </div>
         <div class="btn-row">
+          <button class="btn btn-tree" id="treeBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 16.5 9h-2.6L18 14.5h-3.2L19 20H5l4.2-5.5H6L10.1 9H7.5Z" fill="rgba(255,255,255,.28)"/><path d="M12 20v2"/></svg>
+            关卡树
+          </button>
           <button class="btn btn-ghost" id="soundBtn" type="button" aria-pressed="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor" stroke="none"/><path class="sound-waves" d="M16 9.5a4 4 0 0 1 0 5M18.5 7a7.5 7.5 0 0 1 0 10"/></svg>
             <span id="soundLabel">音效开</span>
@@ -464,7 +562,8 @@
           <ul>
             <li><span class="dot" style="background:var(--blue)">1</span><span><b>滑动</b>，或先点一个再点相邻的，交换两个冬日小物。</span></li>
             <li><span class="dot" style="background:var(--pink)">2</span><span>横竖<b>三个连成一线</b>就会消除，下落补位还能触发连锁翻倍。</span></li>
-            <li><span class="dot" style="background:var(--gold)">3</span><span>在步数用完前达到<b>目标分数</b>过关，分数越高星星越多。</span></li>
+            <li><span class="dot" style="background:var(--gold)">3</span><span>步数用完前，<b>目标分数和收集目标</b>都要完成才算过关；越往后冰块越多、步数越紧。</span></li>
+            <li><span class="dot" style="background:var(--mint)">4</span><span>被<b>冰块</b>冻住的小物不能交换，在它身上或旁边消除就能破冰；连锁到 4 次奖励 +1 步。</span></li>
           </ul>
           <div class="legend">
             <div><span class="mini line-mini">↔</span><span><b>四连</b>生成方向道具，消除时扫掉整行或整列。</span></div>
@@ -486,12 +585,30 @@
               <div class="end-score"><span id="endScore">0</span> <small>分</small></div>
               <p id="endText"></p>
               <button class="big-btn" id="nextBtn" type="button">下一关</button>
-              <button class="sub-btn" id="againBtn" type="button">从第一关重新开始</button>
+              <button class="sub-btn" id="againBtn" type="button">重玩本关</button>
+              <button class="sub-btn" id="treeBtn2" type="button">打开关卡树选关</button>
             </div>
           </div>
         </div>
-        <p class="board-tip">滑动或点选相邻小物交换 · 四连 / 五连有惊喜道具</p>
+        <p class="board-tip">滑动或点选相邻小物交换 · 完成分数 + 收集目标过关 · 连锁 4 次奖励 +1 步</p>
       </main>
+    </div>
+
+    <div class="tree-modal hidden" id="treeModal" role="dialog" aria-modal="true" aria-label="关卡树">
+      <div class="tree-card">
+        <h2>关卡树</h2>
+        <p class="tree-summary" id="treeSummary"></p>
+        <div class="tree-stage" id="treeStage" aria-label="圣诞树关卡地图"></div>
+        <div class="tree-legend">
+          <span><span class="sw" style="background:radial-gradient(circle at 32% 28%,#ffb3c2,var(--pink-deep))"></span>已通关，可重玩</span>
+          <span><span class="sw" style="background:radial-gradient(circle at 32% 28%,#a8e6ff,#2f6fd0)"></span>当前关卡</span>
+          <span><span class="sw" style="background:radial-gradient(circle at 32% 28%,#a8f0d1,#1a9e7f)"></span>已解锁</span>
+          <span><span class="sw" style="background:radial-gradient(circle at 32% 28%,#b9c9de,#5d7ba3)"></span>未解锁</span>
+        </div>
+        <p class="tree-note">闯关记录保存在这台设备的浏览器里，下次打开接着玩；重玩旧关只会保留最高星级，不会掉星。</p>
+        <button class="big-btn" id="treeCloseBtn" type="button">回到游戏</button>
+        <button class="reset-btn" id="resetBtn" type="button">清除闯关记录</button>
+      </div>
     </div>
 
     <script>
@@ -607,50 +724,199 @@
       var goalToastShown = false;
       var soundOn = true, audioCtx = null;
       var toastTimer = null;
+      var config = null, goals = [];
+      var chainRewarded = false, shuffleRewarded = false;
 
-      function typesCount() { return level >= 3 ? 6 : 5; }
+      /* 关卡表：越往后步数越紧、冰块越多、收集目标越重（type: 小物编号，ice: 破冰数） */
+      var LEVELS = [
+        { name: "初雪小院", moves: 18, target: 9000, types: 5, ice: 0,  deep: 0, goals: [{ type: 0, need: 10 }] },
+        { name: "铃铛小路", moves: 18, target: 10000, types: 5, ice: 0,  deep: 0, goals: [{ type: 3, need: 14 }] },
+        { name: "礼物登场", moves: 20, target: 6000, types: 6, ice: 4,  deep: 0, goals: [{ type: 5, need: 12 }] },
+        { name: "薄冰湖面", moves: 20, target: 6500, types: 6, ice: 6,  deep: 0, goals: [{ type: 2, need: 16 }, { type: 4, need: 10 }] },
+        { name: "松林深处", moves: 19, target: 7000, types: 6, ice: 8,  deep: 2, goals: [{ ice: true, need: 8 }] },
+        { name: "铃铛与礼物", moves: 20, target: 7500, types: 6, ice: 10, deep: 2, goals: [{ type: 3, need: 16 }, { type: 5, need: 12 }] },
+        { name: "雪人派对", moves: 19, target: 8000, types: 6, ice: 12, deep: 3, goals: [{ type: 0, need: 20 }, { type: 4, need: 14 }] },
+        { name: "冰封雪花", moves: 20, target: 8500, types: 6, ice: 12, deep: 4, goals: [{ type: 2, need: 20 }, { type: 5, need: 16 }] },
+        { name: "松香满屋", moves: 19, target: 9000, types: 6, ice: 14, deep: 4, goals: [{ type: 1, need: 20 }, { type: 3, need: 16 }] },
+        { name: "可可暖冬", moves: 20, target: 9500, types: 6, ice: 16, deep: 5, goals: [{ type: 5, need: 20 }, { type: 4, need: 16 }] },
+        { name: "暴风雪夜", moves: 19, target: 10000, types: 6, ice: 16, deep: 6, goals: [{ type: 0, need: 22 }, { type: 2, need: 18 }] },
+        { name: "树顶之星", moves: 20, target: 11000, types: 6, ice: 18, deep: 6, goals: [{ type: 3, need: 20 }, { type: 5, need: 20 }, { ice: true, need: 12 }] }
+      ];
+      function levelConfig(lv) {
+        if (lv <= LEVELS.length) return LEVELS[lv - 1];
+        var extra = lv - LEVELS.length;
+        var a = (lv * 2) % 6, b = (lv * 2 + 3) % 6;
+        return {
+          name: "冬日秘境 " + extra, moves: 20, types: 6,
+          target: 11000 + extra * 600,
+          ice: Math.min(20, 18 + Math.floor(extra / 2)), deep: Math.min(9, 6 + Math.floor(extra / 2)),
+          goals: [{ type: a, need: 20 + Math.min(10, extra) }, { type: b, need: 18 + Math.min(10, extra) }]
+        };
+      }
+
+      /* ---------------- 存档（本机浏览器） ---------------- */
+      var SAVE_KEY = "dongri-xiaoxiaole-save-v1";
+      var save = { unlocked: 1, stars: {}, best: 0, sound: true };
+      function loadSave() {
+        try {
+          var raw = localStorage.getItem(SAVE_KEY);
+          if (raw) {
+            var data = JSON.parse(raw);
+            if (data && typeof data === "object") {
+              save.unlocked = Math.max(1, data.unlocked | 0);
+              save.stars = (data.stars && typeof data.stars === "object") ? data.stars : {};
+              save.best = Math.max(0, data.best | 0);
+              save.sound = data.sound !== false;
+            }
+          }
+        } catch (e) { /* 存档不可用时按新游戏处理 */ }
+        best = save.best;
+        soundOn = save.sound;
+      }
+      function persist() {
+        save.best = Math.max(save.best, best);
+        save.sound = soundOn;
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+      }
+
+      function typesCount() { return config ? config.types : 5; }
+      function goalsDone() { return goals.every(function (g) { return g.got >= g.need; }); }
+      function goalName(g) { return g.ice ? "破冰" : TYPE_NAMES[g.type]; }
       function randType() { return Math.floor(Math.random() * typesCount()); }
       function key(r, c) { return r + "," + c; }
       function sleep(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
       function inBoard(r, c) { return r >= 0 && r < ROWS && c >= 0 && c < COLS; }
 
-      /* ---------------- sound ---------------- */
+      /* ---------------- sound：冰块碰撞 ----------------
+         高频基音 + 不谐和泛音（敲击玻璃/冰块的共振）+ 瞬间起音、快速衰减，
+         再叠一小段高通噪声做碰撞接触的脆响。每次带一点随机音高和声像，
+         听起来像冰块在玻璃杯里叮当相撞，而不是闷闷的电子提示音。 */
+      var masterOut = null, noiseBuf = null;
       function ensureAudio() {
         if (!audioCtx) {
           try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audioCtx = null; }
+          if (audioCtx) {
+            var comp = audioCtx.createDynamicsCompressor();
+            comp.threshold.value = -20; comp.knee.value = 18; comp.ratio.value = 8;
+            comp.attack.value = 0.002; comp.release.value = 0.18;
+            masterOut = audioCtx.createGain();
+            masterOut.gain.value = 0.9;
+            masterOut.connect(comp); comp.connect(audioCtx.destination);
+            var len = Math.floor(audioCtx.sampleRate * 0.5);
+            noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            var data = noiseBuf.getChannelData(0);
+            for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          }
         }
         if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
       }
-      function tone(freq, dur, type, delay, vol, slideTo) {
-        if (!soundOn || !audioCtx) return;
+      /* 碰撞接触声：一小段高通噪声，短促的「咔」 */
+      function tick(delay, vol, cutoff, dur) {
+        if (!soundOn || !audioCtx || !masterOut || !noiseBuf) return;
         var t = audioCtx.currentTime + (delay || 0);
-        var osc = audioCtx.createOscillator();
-        var gain = audioCtx.createGain();
-        osc.type = type || "sine";
-        osc.frequency.setValueAtTime(freq, t);
-        if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(vol || 0.14, t + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(t); osc.stop(t + dur + 0.05);
+        var src = audioCtx.createBufferSource();
+        src.buffer = noiseBuf;
+        src.playbackRate.value = 0.9 + Math.random() * 0.3;
+        var hp = audioCtx.createBiquadFilter();
+        hp.type = "highpass"; hp.frequency.value = cutoff; hp.Q.value = 0.7;
+        var g = audioCtx.createGain();
+        g.gain.setValueAtTime(vol, t);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+        src.connect(hp); hp.connect(g); g.connect(masterOut);
+        src.start(t, Math.random() * 0.3); src.stop(t + dur + 0.02);
       }
-      function sfxSwap() { tone(420, 0.16, "sine", 0, 0.1, 640); }
-      function sfxInvalid() { tone(190, 0.18, "square", 0, 0.05, 150); }
-      function sfxSelect() { tone(760, 0.09, "sine", 0, 0.07); }
-      function sfxPop(combo, count) {
-        var base = 520 + (combo - 1) * 110;
-        tone(base, 0.16, "triangle", 0, 0.16, base * 1.5);
-        tone(base * 1.335, 0.18, "triangle", 0.05, 0.13, base * 1.8);
-        if (count >= 5) tone(base * 2, 0.24, "sine", 0.1, 0.13);
+      /* 碎裂声：带通噪声的咔嚓 */
+      function crackle(delay, vol) {
+        if (!soundOn || !audioCtx || !masterOut || !noiseBuf) return;
+        var t = audioCtx.currentTime + (delay || 0);
+        var src = audioCtx.createBufferSource();
+        src.buffer = noiseBuf;
+        src.playbackRate.value = 1.1 + Math.random() * 0.4;
+        var bp = audioCtx.createBiquadFilter();
+        bp.type = "bandpass"; bp.frequency.value = 3400 + Math.random() * 1800; bp.Q.value = 1.1;
+        var g = audioCtx.createGain();
+        g.gain.setValueAtTime(0.0001, t);
+        g.gain.exponentialRampToValueAtTime(vol, t + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+        src.connect(bp); bp.connect(g); g.connect(masterOut);
+        src.start(t, Math.random() * 0.3); src.stop(t + 0.12);
       }
-      function sfxSpecial() { [660, 880, 1100, 1320].forEach(function (f, i) { tone(f, 0.2, "triangle", i * 0.07, 0.13); }); }
-      function sfxWin() { [523, 659, 784, 1047, 784, 1047].forEach(function (f, i) { tone(f, 0.3, "triangle", i * 0.13, 0.15); }); }
-      function sfxLose() { [392, 349, 311, 262].forEach(function (f, i) { tone(f, 0.32, "sine", i * 0.16, 0.12); }); }
+      /* 一次冰块碰撞：[泛音倍数, 相对音量, 相对衰减时长]，高泛音衰减更快 */
+      var ICE_PARTIALS = [[1, 1, 1], [2.76, 0.5, 0.55], [5.4, 0.24, 0.3], [8.93, 0.1, 0.16]];
+      function clink(freq, delay, vol, ring) {
+        if (!soundOn || !audioCtx || !masterOut) return;
+        var t = audioCtx.currentTime + (delay || 0);
+        var f0 = freq * (1 + (Math.random() - 0.5) * 0.03);
+        var out = masterOut;
+        if (audioCtx.createStereoPanner) {
+          var pan = audioCtx.createStereoPanner();
+          pan.pan.value = (Math.random() - 0.5) * 0.55;
+          pan.connect(masterOut); out = pan;
+        }
+        ICE_PARTIALS.forEach(function (p) {
+          var f = f0 * p[0];
+          if (f > 15500) return;
+          var dur = Math.max(0.05, ring * p[2]);
+          var osc = audioCtx.createOscillator();
+          var g = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(f, t);
+          g.gain.setValueAtTime(0.0001, t);
+          g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vol * p[1]), t + 0.003);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          osc.connect(g); g.connect(out);
+          osc.start(t); osc.stop(t + dur + 0.03);
+        });
+        tick(delay, vol * 0.32, 5200 + Math.random() * 2600, 0.035);
+      }
+      /* 五声音阶，让连锁升调和风铃串音听起来悦耳不打架 */
+      var ICE_SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
+      function iceNote(base, step) {
+        var s = ICE_SCALE[Math.max(0, Math.min(ICE_SCALE.length - 1, step))];
+        return base * Math.pow(2, s / 12);
+      }
+      function sfxSelect() { clink(3400, 0, 0.045, 0.28); }
+      function sfxSwap() { /* 两块冰轻轻一碰 */
+        clink(2500, 0, 0.075, 0.4);
+        clink(3350, 0.05, 0.06, 0.45);
+      }
+      function sfxInvalid() { /* 闷住的短碰：音调低、衰减快，不带余响 */
+        clink(1480, 0, 0.07, 0.14);
+        clink(1175, 0.09, 0.065, 0.16);
+      }
+      function sfxPop(combo, count) { /* 几块冰连续碰撞，连锁越高起调越高 */
+        var startStep = Math.min((combo - 1) * 2, 6);
+        var hits = Math.max(3, Math.min(count || 3, 6));
+        for (var i = 0; i < hits; i++) {
+          clink(iceNote(1975, startStep + i), i * 0.045 + Math.random() * 0.015, 0.11 - i * 0.008, 0.55);
+        }
+        if (count >= 5) clink(iceNote(1975, startStep + hits + 1), hits * 0.045 + 0.03, 0.08, 0.9);
+      }
+      function sfxSpecial() {
+        for (var i = 0; i < 5; i++) clink(iceNote(2637, i), i * 0.055, 0.085, 0.8);
+        clink(iceNote(2637, 7), 0.3, 0.07, 1.2);
+      }
+      function sfxIce() { /* 破冰：咔嚓碎裂 + 碎冰碴的高频叮声 */
+        crackle(0, 0.16); crackle(0.05, 0.12); crackle(0.11, 0.09);
+        clink(4200, 0.02, 0.05, 0.2);
+        clink(3550, 0.08, 0.045, 0.16);
+        clink(4800, 0.14, 0.04, 0.24);
+      }
+      function sfxGoal() { /* 冰晶风铃上行 */
+        [2, 4, 5, 7].forEach(function (step, i) { clink(iceNote(2349, step), i * 0.1, 0.09, 1.1); });
+      }
+      function sfxWin() { /* 一串风铃级联上行，尾音长响 */
+        for (var i = 0; i < 7; i++) clink(iceNote(2093, i), i * 0.11, 0.085, 1.3);
+        clink(4186, 0.82, 0.07, 1.6);
+        clink(2637, 0.95, 0.055, 1.6);
+      }
+      function sfxLose() { /* 柔和下行的短碰 */
+        [1975, 1760, 1568, 1319].forEach(function (f, i) { clink(f, i * 0.17, 0.07, 0.5); });
+      }
       function buzz(ms) { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) {} } }
 
       /* ---------------- board model ---------------- */
-      function makeTile(type) { return { id: nextId++, type: type, special: null }; }
+      function makeTile(type) { return { id: nextId++, type: type, special: null, frozen: 0 }; }
 
       function typeGrid() {
         return board.map(function (row) { return row.map(function (t) { return t ? t.type : -2; }); });
@@ -689,26 +955,47 @@
       }
       function findMatches() { return findMatchesOnGrid(typeGrid()); }
 
-      function findPossibleMove() {
-        var g = typeGrid();
+      function frozenMask() {
+        return board.map(function (row) {
+          return row.map(function (t) { return !!(t && t.frozen > 0); });
+        });
+      }
+      /* 在给定棋盘上找最好的一步：优先能连四/连五的，其次消除总数多的 */
+      function bestMoveOnGrid(g, frozen) {
         var dirs = [[0, 1], [1, 0]];
+        var bestMove = null;
         for (var r = 0; r < ROWS; r++) {
           for (var c = 0; c < COLS; c++) {
-            if (g[r][c] === -1) {
-              if (c + 1 < COLS) return [{ r: r, c: c }, { r: r, c: c + 1 }];
-              if (r + 1 < ROWS) return [{ r: r, c: c }, { r: r + 1, c: c }];
-            }
+            if (frozen && frozen[r][c]) continue;
             for (var d = 0; d < 2; d++) {
               var r2 = r + dirs[d][0], c2 = c + dirs[d][1];
-              if (!inBoard(r2, c2) || g[r][c] === g[r2][c2]) continue;
+              if (!inBoard(r2, c2)) continue;
+              if (frozen && frozen[r2][c2]) continue;
+              if (g[r][c] === -1 || g[r2][c2] === -1) {
+                if (!bestMove || bestMove.len < 5) {
+                  bestMove = { pair: [{ r: r, c: c }, { r: r2, c: c2 }], len: 5, total: 8 };
+                }
+                continue;
+              }
+              if (g[r][c] === g[r2][c2]) continue;
               var tmp = g[r][c]; g[r][c] = g[r2][c2]; g[r2][c2] = tmp;
-              var ok = findMatchesOnGrid(g).length > 0;
+              var groups = findMatchesOnGrid(g);
               tmp = g[r][c]; g[r][c] = g[r2][c2]; g[r2][c2] = tmp;
-              if (ok) return [{ r: r, c: c }, { r: r2, c: c2 }];
+              if (!groups.length) continue;
+              var len = 0, total = 0;
+              groups.forEach(function (gr) { len = Math.max(len, gr.len); total += gr.len; });
+              if (!bestMove || len > bestMove.len || (len === bestMove.len && total > bestMove.total)) {
+                bestMove = { pair: [{ r: r, c: c }, { r: r2, c: c2 }], len: len, total: total };
+              }
             }
           }
         }
-        return null;
+        return bestMove;
+      }
+      function findBestMove() { return bestMoveOnGrid(typeGrid(), frozenMask()); }
+      function findPossibleMove() {
+        var m = findBestMove();
+        return m ? m.pair : null;
       }
 
       function freshTypesAvoidingMatches(fixed) {
@@ -727,9 +1014,10 @@
               g[r].push(t);
             }
           }
-          /* verify possible move on this grid */
+          /* verify: no immediate matches (fixed frozen cells included) and a move exists */
+          if (findMatchesOnGrid(g).length) continue;
           var saved = board;
-          board = g.map(function (row) { return row.map(function (t) { return { id: 0, type: t, special: null }; }); });
+          board = g.map(function (row) { return row.map(function (t) { return { id: 0, type: t, special: null, frozen: 0 }; }); });
           var ok = !!findPossibleMove();
           board = saved;
           if (ok) return g;
@@ -743,22 +1031,31 @@
       }
 
       /* ---------------- rendering ---------------- */
+      var ICE_CRACKS =
+        '<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="rgba(255,255,255,.95)" stroke-width="2" stroke-linecap="round">' +
+          '<path d="M14 10 L26 24 L20 34 M26 24 L38 20 M50 8 L42 22 L48 34 M42 22 L32 30 M16 52 L28 42 L40 50 M28 42 L30 32"/>' +
+        '</svg>';
       function tileContent(tile) {
         var badge = "";
         if (tile.special === "row") badge = '<span class="badge">↔</span>';
         else if (tile.special === "col") badge = '<span class="badge">↕</span>';
         var icon = tile.type === -1 ? SNOWBALL_ICON : ICONS[tile.type];
-        return '<span class="tile-inner">' + icon + badge + "</span>";
+        var ice = tile.frozen > 0
+          ? '<span class="ice' + (tile.frozen >= 2 ? " deep" : "") + '">' + ICE_CRACKS + "</span>"
+          : "";
+        return '<span class="tile-inner">' + icon + badge + ice + "</span>";
       }
       function tileClass(tile) {
         var cls = "tile " + (tile.type === -1 ? "t-snowball" : "t" + tile.type);
         if (tile.special === "row" || tile.special === "col") cls += " is-special";
+        if (tile.frozen > 0) cls += " frozen";
         return cls;
       }
       function tileLabel(tile, r, c) {
         var name = tile.type === -1 ? "彩虹雪球" : TYPE_NAMES[tile.type];
         if (tile.special === "row") name += "，横向消除道具";
         if (tile.special === "col") name += "，纵向消除道具";
+        if (tile.frozen > 0) name += "，被" + (tile.frozen >= 2 ? "厚" : "") + "冰块冻住";
         return name + "，第" + (r + 1) + "行第" + (c + 1) + "列";
       }
 
@@ -786,7 +1083,7 @@
                 newEls.push({ el: el, r: r, c: c });
               }
             }
-            var sig = tile.type + "|" + tile.special;
+            var sig = tile.type + "|" + tile.special + "|" + (tile.frozen || 0);
             if (el.dataset.sig !== sig) {
               el.dataset.sig = sig;
               el.className = tileClass(tile) +
@@ -828,7 +1125,21 @@
       function clearHint() { hintCells = []; refreshSelection(); }
 
       /* ---------------- HUD ---------------- */
-      function starThresholds() { return [target, Math.round(target * 1.35), Math.round(target * 1.7)]; }
+      function starThresholds() { return [target, Math.round(target * 1.3), Math.round(target * 1.6)]; }
+      var goalChipsEl = document.getElementById("goalChips");
+      function renderGoals() {
+        goalChipsEl.innerHTML = goals.map(function (g) {
+          var done = g.got >= g.need;
+          var icon = g.ice ? ICONS[2] : ICONS[g.type];
+          var bg = g.ice
+            ? "background:linear-gradient(150deg,#8fd0ff,#4a90e2)"
+            : "background:linear-gradient(150deg,#ffffff," + TYPE_COLORS[g.type] + ")";
+          return '<span class="goal-chip' + (done ? " done" : "") + '">' +
+            '<span class="gicon" style="' + bg + '">' + icon + "</span>" +
+            goalName(g) + " " + Math.min(g.got, g.need) + "/" + g.need + (done ? " ✓" : "") +
+            "</span>";
+        }).join("");
+      }
       function updateHUD() {
         levelPill.textContent = "第 " + level + " 关";
         movesEl.textContent = moves;
@@ -840,12 +1151,18 @@
         progressFill.classList.toggle("done", score >= target);
         progressBar.setAttribute("aria-valuenow", Math.round(Math.min(100, (score / target) * 100)));
         starEls.forEach(function (el, i) { el.classList.toggle("lit", score >= th[i]); });
-        goalState.textContent = score >= th[2] ? "三星达成" : score >= target ? "目标达成，冲三星" : "还差 " + (target - score) + " 分";
+        var scoreOk = score >= target, collectOk = goalsDone();
+        goalState.textContent =
+          scoreOk && collectOk ? (score >= th[2] ? "三星达成" : "目标全达成，冲三星") :
+          scoreOk ? "分数够啦，差收集" :
+          collectOk ? "收集完成，还差 " + (target - score) + " 分" :
+          "还差 " + (target - score) + " 分";
+        renderGoals();
         hintCountEl.textContent = hints;
         shuffleCountEl.textContent = shuffles;
         hintBtn.disabled = hints <= 0;
         shuffleBtn.disabled = shuffles <= 0;
-        if (score > best) { best = score; }
+        if (score > best) { best = score; persist(); }
         bestEl.textContent = best;
         /* count-up score */
         var from = shownScore, to = score, start = performance.now();
@@ -867,7 +1184,14 @@
         toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, ms || 1900);
       }
       function showCombo(combo) {
-        comboText.textContent = combo >= 4 ? "超级连锁 ×" + combo + "！" : "连锁 ×" + combo + "！";
+        comboText.textContent =
+          combo >= 6 ? "冬日奇迹 ×" + combo + "！" :
+          combo >= 4 ? "超级连锁 ×" + combo + "！" :
+          combo === 3 ? "大连锁 ×3！" : "连锁 ×" + combo + "！";
+        if (combo >= 4) {
+          var frame = boardEl.parentElement;
+          frame.classList.remove("quake"); void frame.offsetWidth; frame.classList.add("quake");
+        }
         comboBanner.classList.remove("show"); void comboBanner.offsetWidth;
         comboBanner.classList.add("show");
       }
@@ -950,7 +1274,7 @@
           processed.add(k);
           var parts = k.split(","), r = +parts[0], c = +parts[1];
           var tile = board[r][c];
-          if (!tile) continue;
+          if (!tile || tile.frozen > 0) continue; /* 冻住时先破冰，道具不触发 */
           var addCell = function (rr, cc) {
             var kk = key(rr, cc);
             if (kk === protectKey || clearSet.has(kk)) return;
@@ -985,51 +1309,92 @@
       function gravityAndRefill() {
         var spawnFrom = {};
         for (var c = 0; c < COLS; c++) {
-          var stack = [];
-          for (var r = 0; r < ROWS; r++) if (board[r][c]) stack.push(board[r][c]);
-          var missing = ROWS - stack.length;
-          var colTiles = [];
-          for (var i = 0; i < missing; i++) {
-            var nt = makeTile(randType());
-            colTiles.push(nt);
-            spawnFrom[nt.id] = i - missing; /* start above the board */
+          var r = 0;
+          while (r < ROWS) {
+            if (board[r][c] && board[r][c].frozen > 0) { r++; continue; } /* 冰块是钉子，不下落 */
+            var start = r;
+            while (r < ROWS && !(board[r][c] && board[r][c].frozen > 0)) r++;
+            var end = r - 1; /* 本段 [start, end] */
+            var stack = [];
+            for (var i = start; i <= end; i++) if (board[i][c]) stack.push(board[i][c]);
+            var missing = (end - start + 1) - stack.length;
+            var segTiles = [];
+            for (var j = 0; j < missing; j++) {
+              var nt = makeTile(randType());
+              segTiles.push(nt);
+              spawnFrom[nt.id] = start + j - missing; /* 从段上方落入 */
+            }
+            segTiles = segTiles.concat(stack);
+            for (var k = start; k <= end; k++) board[k][c] = segTiles[k - start];
           }
-          colTiles = colTiles.concat(stack);
-          for (var r2 = 0; r2 < ROWS; r2++) board[r2][c] = colTiles[r2];
         }
         setMoveDur(400);
         renderBoard(spawnFrom);
       }
 
       async function clearAndRefill(clearSet, combo, bonus, creation) {
-        var cells = [];
+        var cells = [], realCells = [], iceCells = [];
         clearSet.forEach(function (k) {
           var p = k.split(","); cells.push({ r: +p[0], c: +p[1] });
         });
-        var pts = cells.length * 50 * combo + (bonus || 0);
+        cells.forEach(function (p) {
+          var t = board[p.r][p.c];
+          if (t && t.frozen > 0) iceCells.push(p); else realCells.push(p);
+        });
+        var pts = realCells.length * 50 * combo + iceCells.length * 30 * combo + (bonus || 0);
         score += pts;
+        /* 收集计数 */
+        var newlyDone = [];
+        realCells.forEach(function (p) {
+          var t = board[p.r][p.c];
+          if (!t || t.type < 0) return;
+          goals.forEach(function (g) {
+            if (!g.ice && g.type === t.type && g.got < g.need) {
+              g.got++;
+              if (g.got >= g.need) newlyDone.push(g);
+            }
+          });
+        });
+        iceCells.forEach(function () {
+          goals.forEach(function (g) {
+            if (g.ice && g.got < g.need) {
+              g.got++;
+              if (g.got >= g.need) newlyDone.push(g);
+            }
+          });
+        });
         if (combo >= 2) showCombo(combo);
         sfxPop(combo, cells.length);
+        if (iceCells.length) sfxIce();
         buzz(combo >= 2 ? 35 : 18);
         spawnParticles(cells);
         floatScore(cells, pts);
-        cells.forEach(function (p) {
+        realCells.forEach(function (p) {
           var el = elAt(p.r, p.c);
           if (el) el.classList.add("clearing");
         });
+        iceCells.forEach(function (p) {
+          var el = elAt(p.r, p.c);
+          if (el) { el.classList.add("cracking"); setTimeout(function () { el.classList.remove("cracking"); }, 340); }
+        });
         updateHUD();
         await sleep(320);
-        cells.forEach(function (p) { board[p.r][p.c] = null; });
+        iceCells.forEach(function (p) {
+          var t = board[p.r][p.c];
+          if (t && t.frozen > 0) t.frozen--;
+        });
+        realCells.forEach(function (p) { board[p.r][p.c] = null; });
+        var creationTile = null;
         if (creation) {
-          var ct = board[creation.r][creation.c];
-          if (ct) {
-            if (creation.kind === "snowball") { ct.type = -1; ct.special = "snowball"; }
-            else ct.special = creation.kind;
+          creationTile = board[creation.r][creation.c];
+          if (creationTile) {
+            if (creation.kind === "snowball") { creationTile.type = -1; creationTile.special = "snowball"; }
+            else creationTile.special = creation.kind;
           }
         }
-        gravityAndRefill();
-        if (creation) {
-          var cel = elAt(creation.r, creation.c);
+        if (realCells.length) gravityAndRefill(); else renderBoard();
+        if (creation && creationTile) {
+          var cel = els.get(creationTile.id);
           if (cel) {
             cel.classList.add("born");
             setTimeout(function () { cel.classList.remove("born"); }, 500);
@@ -1037,11 +1402,16 @@
           sfxSpecial();
           toast(creation.kind === "snowball" ? "五连！彩虹雪球诞生" :
                 creation.kind === "row" ? "四连！横向消除道具" : "四连！纵向消除道具", 1600);
+        } else if (newlyDone.length) {
+          sfxGoal();
+          toast("收集完成：" + newlyDone.map(goalName).join("、") + " ✓", 1700);
+        } else if (iceCells.length && !realCells.length) {
+          toast("冰块裂开了，再消除一次就破冰", 1400);
         }
         await sleep(420);
-        if (!goalToastShown && score >= target && moves > 0) {
+        if (!goalToastShown && score >= target && goalsDone() && moves > 0) {
           goalToastShown = true;
-          toast("目标达成！继续冲三星", 2000);
+          toast("分数和收集全达成！继续冲三星", 2000);
         }
       }
 
@@ -1059,11 +1429,15 @@
             for (var i = 0; i < longest.cells.length; i++) {
               var cand = longest.cells[i];
               var hit = swapped.some(function (s) { return s.r === cand.r && s.c === cand.c; });
-              if (hit) { cell = cand; break; }
+              if (hit && !(board[cand.r][cand.c].frozen > 0)) { cell = cand; break; }
             }
-            if (!cell) cell = longest.cells[Math.floor(longest.cells.length / 2)];
+            if (!cell) {
+              var free = longest.cells.filter(function (p) { return !(board[p.r][p.c].frozen > 0); });
+              var pool = free.length ? free : longest.cells;
+              cell = pool[Math.floor(pool.length / 2)];
+            }
             var existing = board[cell.r][cell.c];
-            if (existing && !existing.special && existing.type >= 0) {
+            if (existing && !existing.special && existing.type >= 0 && !(existing.frozen > 0)) {
               creation = {
                 r: cell.r, c: cell.c,
                 kind: longest.len >= 5 ? "snowball" : (longest.dir === "h" ? "row" : "col")
@@ -1079,6 +1453,19 @@
           var beams = expandSpecials(clearSet, protectKey);
           if (beams.length) spawnBeams(beams);
           await clearAndRefill(clearSet, combo, bonus, creation);
+          if (combo >= 4 && !chainRewarded) {
+            chainRewarded = true;
+            moves++;
+            sfxGoal();
+            toast("超级连锁奖励：+1 步！", 1900);
+            updateHUD();
+          }
+          if (combo >= 5 && !shuffleRewarded) {
+            shuffleRewarded = true;
+            shuffles++;
+            toast("连锁太强啦，送你一次洗牌", 1900);
+            updateHUD();
+          }
           combo++;
           swapped = [];
           groups = findMatches();
@@ -1116,9 +1503,23 @@
         if (busy || gameOver || !started) return;
         if (!inBoard(a.r, a.c) || !inBoard(b.r, b.c)) return;
         if (Math.abs(a.r - b.r) + Math.abs(a.c - b.c) !== 1) return;
-        busy = true;
-        selected = null; hintCells = []; refreshSelection();
         ensureAudio();
+        if ((board[a.r][a.c] && board[a.r][a.c].frozen > 0) ||
+            (board[b.r][b.c] && board[b.r][b.c].frozen > 0)) {
+          sfxInvalid(); buzz(25);
+          [a, b].forEach(function (p) {
+            var el = elAt(p.r, p.c);
+            if (el && board[p.r][p.c].frozen > 0) {
+              el.classList.add("shaking");
+              setTimeout(function () { el.classList.remove("shaking"); }, 340);
+            }
+          });
+          toast("冰块冻住啦，先在它身上或旁边消除破冰", 1800);
+          return;
+        }
+        busy = true;
+        chainRewarded = false; shuffleRewarded = false;
+        selected = null; hintCells = []; refreshSelection();
         var tmp = board[a.r][a.c];
         board[a.r][a.c] = board[b.r][b.c];
         board[b.r][b.c] = tmp;
@@ -1178,53 +1579,117 @@
         await sleep(260);
         var fixed = new Map();
         for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
-          if (board[r][c].type === -1) fixed.set(key(r, c), -1);
+          if (board[r][c].type === -1 || board[r][c].frozen > 0) fixed.set(key(r, c), board[r][c].type);
         }
-        var g = freshTypesAvoidingMatches(fixed);
+        /* 洗牌保底：多试几局，尽量藏一个四连机会，且保证有可走的步 */
+        var mask = frozenMask();
+        var bestG = null, bestLen = -1;
+        for (var attempt = 0; attempt < 14; attempt++) {
+          var cand = freshTypesAvoidingMatches(fixed);
+          var mv = bestMoveOnGrid(cand.map(function (row) { return row.slice(); }), mask);
+          if (!mv) continue;
+          if (mv.len > bestLen) { bestLen = mv.len; bestG = cand; }
+          if (bestLen >= 4) break;
+        }
+        var g = bestG || freshTypesAvoidingMatches(fixed);
         for (var r2 = 0; r2 < ROWS; r2++) for (var c2 = 0; c2 < COLS; c2++) {
-          if (board[r2][c2].type !== -1) board[r2][c2].type = g[r2][c2];
+          if (board[r2][c2].type !== -1 && !(board[r2][c2].frozen > 0)) board[r2][c2].type = g[r2][c2];
         }
         renderBoard();
         await sleep(300);
         els.forEach(function (el) { el.classList.remove("spinning"); });
         updateHUD();
         busy = false;
+        if (bestLen >= 5) toast("洗牌完成，藏着一个五连机会！", 2000);
+        else if (bestLen >= 4) toast("洗牌完成，藏着一个四连机会", 2000);
       }
 
       function showHint() {
         if (busy || gameOver || !started || hints <= 0) return;
         ensureAudio();
-        var move = findPossibleMove();
-        if (!move) { toast("没有可消除的啦，试试洗牌"); return; }
+        var bestMove = findBestMove();
+        if (!bestMove) { toast("没有可消除的啦，试试洗牌"); return; }
         hints--;
-        hintCells = move;
+        hintCells = bestMove.pair;
         selected = null;
         refreshSelection();
         sfxSelect();
+        if (bestMove.len >= 5) toast("提示：这步能连五个，出彩虹雪球！", 2200);
+        else if (bestMove.len >= 4) toast("提示：这步能连四个，出道具", 2000);
         updateHUD();
-        setTimeout(function () { if (hintCells === move) clearHint(); }, 2600);
+        var shown = hintCells;
+        setTimeout(function () { if (hintCells === shown) clearHint(); }, 2600);
       }
 
       /* ---------------- level flow ---------------- */
+      function placeIce() {
+        if (!config.ice) return true;
+        for (var attempt = 0; attempt < 40; attempt++) {
+          board.forEach(function (row) { row.forEach(function (t) { t.frozen = 0; }); });
+          var cells = [];
+          for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) cells.push({ r: r, c: c });
+          cells.sort(function () { return Math.random() - 0.5; });
+          var picked = [];
+          cells.forEach(function (p) {
+            if (picked.length >= config.ice) return;
+            var spread = picked.every(function (q) {
+              return Math.abs(q.r - p.r) + Math.abs(q.c - p.c) >= 2;
+            });
+            if (spread) picked.push(p);
+          });
+          cells.forEach(function (p) {
+            if (picked.length >= config.ice) return;
+            if (!picked.some(function (q) { return q.r === p.r && q.c === p.c; })) picked.push(p);
+          });
+          picked.forEach(function (p, i) {
+            board[p.r][p.c].frozen = i < config.deep ? 2 : 1;
+          });
+          if (findPossibleMove()) return true;
+        }
+        return false;
+      }
+
       function setupLevel() {
+        config = levelConfig(level);
         score = 0; shownScore = 0;
-        moves = 20 + Math.min(level - 1, 5);
-        target = 3800 + (level - 1) * 900;
-        hints = 3; shuffles = 2;
+        moves = config.moves;
+        target = config.target;
+        hints = level >= 7 ? 2 : 3;
+        shuffles = 2;
+        goals = config.goals.map(function (g) {
+          return { type: g.type, ice: !!g.ice, need: g.need, got: 0 };
+        });
         selected = null; hintCells = [];
         goalToastShown = false; gameOver = false;
+        chainRewarded = false; shuffleRewarded = false;
         els.forEach(function (el) { el.remove(); });
         els.clear();
         boardEl.querySelectorAll(".particle,.beam,.float-score").forEach(function (n) { n.remove(); });
         createBoard();
+        if (!placeIce()) { createBoard(); placeIce(); }
         setMoveDur(400);
         renderBoard();
         updateHUD();
       }
 
+      function goalSummary() {
+        return goals.map(function (g) { return goalName(g) + "×" + g.need; }).join("、");
+      }
       function levelIntro() {
-        if (level === 3) toast("第 3 关 · 礼物盒加入棋盘", 2400);
-        else toast("第 " + level + " 关 · " + moves + " 步内达到 " + target + " 分", 2200);
+        var extra = "";
+        if (level === 3) extra = "礼物盒加入，冰块出现！";
+        else if (level === 5) extra = "厚冰块要破两次哦。";
+        else if (level === 12) extra = "爬到树顶啦，最后一关！";
+        toast("第 " + level + " 关「" + config.name + "」· " + moves + " 步 · " + target +
+          " 分 + 收集 " + goalSummary() + (extra ? " · " + extra : ""), 3000);
+      }
+      function goToLevel(lv) {
+        level = lv;
+        endOverlay.classList.add("hidden");
+        closeTree();
+        setupLevel();
+        busy = false;
+        levelIntro();
       }
 
       var endOverlay = document.getElementById("endOverlay");
@@ -1236,16 +1701,33 @@
 
       function showEnd() {
         var th = starThresholds();
-        var stars = score >= th[2] ? 3 : score >= th[1] ? 2 : score >= th[0] ? 1 : 0;
-        var win = stars >= 1;
+        var scoreOk = score >= target, collectOk = goalsDone();
+        var win = scoreOk && collectOk;
+        var stars = !win ? 0 : score >= th[2] ? 3 : score >= th[1] ? 2 : 1;
+        if (win) {
+          var prev = save.stars[level] || 0;
+          if (stars > prev) save.stars[level] = stars; /* 重玩只升不降 */
+          if (level + 1 > save.unlocked) save.unlocked = level + 1;
+        }
+        if (score > best) best = score;
+        persist();
         endTitle.textContent = win ? (stars === 3 ? "三星过关！" : "过关啦！") : "差一点点";
         endStars.innerHTML = [0, 1, 2].map(function (i) {
           return '<span class="' + (i < stars ? "lit" : "") + '">' + STAR_SVG + "</span>";
         }).join("");
         endScoreEl.textContent = score;
-        endText.textContent = win
-          ? (stars === 3 ? "太厉害了，雪花都为你转圈！" : "目标达成，下一关会更热闹哦。")
-          : "还差 " + (target - score) + " 分，多用四连和连锁就能冲上去。";
+        if (win) {
+          endText.textContent = stars === 3
+            ? "太厉害了，雪花都为你转圈！记录已保存到关卡树。"
+            : "分数和收集全达成，记录已保存。下一关冰块更多哦。";
+        } else {
+          var missing = [];
+          if (!scoreOk) missing.push("还差 " + (target - score) + " 分");
+          goals.forEach(function (g) {
+            if (g.got < g.need) missing.push(goalName(g) + "还差 " + (g.need - g.got) + " 个");
+          });
+          endText.textContent = missing.join("，") + "。多用四连、连锁和洗牌保底的四连机会。";
+        }
         nextBtn.textContent = win ? "下一关" : "再试一次";
         endOverlay.classList.remove("hidden");
         if (win) { sfxWin(); buzz([40, 60, 40]); } else sfxLose();
@@ -1254,20 +1736,12 @@
 
       nextBtn.addEventListener("click", function () {
         ensureAudio(); sfxSelect();
-        var th = starThresholds();
-        if (score >= th[0]) level++;
-        endOverlay.classList.add("hidden");
-        setupLevel();
-        busy = false;
-        levelIntro();
+        var win = score >= target && goalsDone();
+        goToLevel(win ? level + 1 : level);
       });
       document.getElementById("againBtn").addEventListener("click", function () {
         ensureAudio(); sfxSelect();
-        level = 1;
-        endOverlay.classList.add("hidden");
-        setupLevel();
-        busy = false;
-        levelIntro();
+        goToLevel(level);
       });
       document.getElementById("restartBtn").addEventListener("click", function () {
         if (busy && started && !gameOver) return;
@@ -1281,13 +1755,150 @@
 
       var soundBtn = document.getElementById("soundBtn");
       var soundLabel = document.getElementById("soundLabel");
-      soundBtn.addEventListener("click", function () {
-        soundOn = !soundOn;
+      function refreshSoundBtn() {
         soundBtn.setAttribute("aria-pressed", String(soundOn));
         soundLabel.textContent = soundOn ? "音效开" : "音效关";
         var waves = soundBtn.querySelector(".sound-waves");
         if (waves) waves.style.opacity = soundOn ? "1" : ".25";
+      }
+      soundBtn.addEventListener("click", function () {
+        soundOn = !soundOn;
+        refreshSoundBtn();
+        persist();
         if (soundOn) { ensureAudio(); sfxSelect(); }
+      });
+
+      /* ---------------- 关卡树（圣诞树地图） ---------------- */
+      var treeModal = document.getElementById("treeModal");
+      var treeStage = document.getElementById("treeStage");
+      var treeSummary = document.getElementById("treeSummary");
+      var TREE_SVG =
+        '<svg viewBox="0 0 360 460" aria-hidden="true">' +
+          '<path d="M180 6 l6.5 14.5 15.8 1.8 -11.7 10.8 3.1 15.6 -13.7-7.8 -13.7 7.8 3.1-15.6 -11.7-10.8 15.8-1.8 Z" fill="#ffd66e" stroke="#f0a832" stroke-width="2.4" stroke-linejoin="round"/>' +
+          '<path d="M180 42 L252 150 L108 150 Z" fill="#2fae6e"/>' +
+          '<path d="M180 108 L282 238 L78 238 Z" fill="#27a05f"/>' +
+          '<path d="M180 186 L316 336 L44 336 Z" fill="#1f8f52"/>' +
+          '<path d="M180 262 L340 420 L20 420 Z" fill="#177a45"/>' +
+          '<path d="M118 128 q62 26 124 0 M92 216 q88 32 176 0 M64 312 q116 38 232 0 M44 396 q136 40 272 0" fill="none" stroke="#ffd66e" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 9" opacity=".9"/>' +
+          '<g fill="#ffffff" opacity=".92">' +
+            '<ellipse cx="150" cy="96" rx="17" ry="5.5"/><ellipse cx="216" cy="128" rx="15" ry="5"/>' +
+            '<ellipse cx="122" cy="196" rx="19" ry="6"/><ellipse cx="244" cy="216" rx="17" ry="5.5"/>' +
+            '<ellipse cx="96" cy="296" rx="21" ry="6.5"/><ellipse cx="268" cy="314" rx="19" ry="6"/>' +
+            '<ellipse cx="80" cy="384" rx="23" ry="7"/><ellipse cx="286" cy="398" rx="21" ry="6.5"/>' +
+          '</g>' +
+          '<rect x="164" y="418" width="32" height="34" rx="5" fill="#8a5a3b"/>' +
+          '<ellipse cx="180" cy="456" rx="118" ry="10" fill="#ffffff" opacity=".85"/>' +
+        '</svg>';
+      var LOCK_SVG =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round">' +
+          '<rect x="5" y="10.5" width="14" height="9.5" rx="2.5" fill="rgba(255,255,255,.25)"/>' +
+          '<path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.7" fill="#fff" stroke="none"/>' +
+        '</svg>';
+
+      function treePositions(total) {
+        /* 自下而上每行容量：树底宽、树顶尖；超过 12 关时在树顶继续往上长 */
+        var caps = [4, 4, 3, 1];
+        while (caps.reduce(function (a, b) { return a + b; }, 0) < total) caps.push(1);
+        var rows = [];
+        var lv = 1;
+        for (var i = 0; i < caps.length && lv <= total; i++) {
+          var row = [];
+          for (var j = 0; j < caps[i] && lv <= total; j++) row.push(lv++);
+          rows.push(row);
+        }
+        var pos = {};
+        var rowCount = rows.length;
+        var spreads = [34, 28, 20, 12, 8, 5];
+        rows.forEach(function (row, ri) {
+          var y = rowCount === 1 ? 55 : 88 - ri * (68 / (rowCount - 1)); /* 88% 树底 → 20% 树顶 */
+          var spread = row.length === 1 ? 0 : (spreads[ri] !== undefined ? spreads[ri] : 5);
+          row.forEach(function (lvNum, ci) {
+            var x = row.length === 1 ? 50 : 50 - spread + (2 * spread * ci) / (row.length - 1);
+            /* 奇数行错开一点，像真挂上去的装饰球 */
+            if (ri % 2 === 1 && row.length > 1) x += 2.2;
+            pos[lvNum] = { x: x, y: y };
+          });
+        });
+        return pos;
+      }
+
+      function renderTree() {
+        var total = Math.max(LEVELS.length, save.unlocked);
+        var pos = treePositions(total);
+        var totalStars = 0;
+        Object.keys(save.stars).forEach(function (k) { totalStars += save.stars[k] || 0; });
+        treeSummary.innerHTML = "已解锁 <b>" + save.unlocked + "</b> 关 · 累计 <b>" + totalStars +
+          "</b> 颗星 · 历史最佳 <b>" + best + "</b> 分";
+        var html = TREE_SVG;
+        for (var lv = 1; lv <= total; lv++) {
+          var p = pos[lv];
+          var stars = save.stars[lv] || 0;
+          var locked = lv > save.unlocked;
+          var isCurrent = lv === level;
+          var cls = "tree-node " + (locked ? "locked" : isCurrent ? "current" : stars > 0 ? "cleared" : "open");
+          var label = locked
+            ? "第 " + lv + " 关，未解锁"
+            : "第 " + lv + " 关「" + levelConfig(lv).name + "」" +
+              (stars > 0 ? "，已通关 " + stars + " 星，点击重玩" : isCurrent ? "，当前关卡" : "，点击进入");
+          var inner = locked
+            ? LOCK_SVG + '<span class="lnum" style="font-size:14px">' + lv + "</span>"
+            : '<span class="lnum">' + lv + "</span>" +
+              '<span class="lstars">' + [0, 1, 2].map(function (i) {
+                return '<span class="' + (i < stars ? "on" : "") + '">★</span>';
+              }).join("") + "</span>";
+          html += '<button type="button" class="' + cls + '" data-level="' + lv + '"' +
+            (locked ? " disabled" : "") +
+            ' style="left:' + p.x + "%;top:" + p.y + '%" aria-label="' + label + '">' + inner + "</button>";
+        }
+        treeStage.innerHTML = html;
+        treeStage.querySelectorAll(".tree-node:not(.locked)").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            ensureAudio(); sfxSelect();
+            goToLevel(+btn.dataset.level);
+          });
+        });
+      }
+      function openTree() {
+        if (busy && started && !gameOver) { toast("等连锁结束再选关哦", 1500); return; }
+        renderTree();
+        treeModal.classList.remove("hidden");
+      }
+      function closeTree() { treeModal.classList.add("hidden"); }
+      document.getElementById("treeBtn").addEventListener("click", function () {
+        ensureAudio(); sfxSelect(); openTree();
+      });
+      document.getElementById("treeBtn2").addEventListener("click", function () {
+        ensureAudio(); sfxSelect(); openTree();
+      });
+      document.getElementById("treeCloseBtn").addEventListener("click", function () {
+        sfxSelect(); closeTree();
+      });
+      treeModal.addEventListener("click", function (e) {
+        if (e.target === treeModal) closeTree();
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape") closeTree();
+      });
+      var resetArmed = false, resetTimer = null;
+      var resetBtn = document.getElementById("resetBtn");
+      resetBtn.addEventListener("click", function () {
+        if (!resetArmed) {
+          resetArmed = true;
+          resetBtn.textContent = "确定清除？再点一次就真的没啦";
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(function () {
+            resetArmed = false;
+            resetBtn.textContent = "清除闯关记录";
+          }, 3200);
+          return;
+        }
+        resetArmed = false;
+        resetBtn.textContent = "清除闯关记录";
+        save = { unlocked: 1, stars: {}, best: 0, sound: soundOn };
+        best = 0;
+        persist();
+        goToLevel(1);
+        toast("记录已清除，从第一关重新出发", 2200);
       });
 
       /* ---------------- input ---------------- */
@@ -1331,6 +1942,12 @@
       function handleTap(r, c) {
         if (busy || !started || gameOver) return;
         ensureAudio();
+        if (board[r][c] && board[r][c].frozen > 0 &&
+            !(selected && Math.abs(selected.r - r) + Math.abs(selected.c - c) === 1)) {
+          sfxInvalid();
+          toast("这个被冰块冻住啦，在它身上或旁边消除破冰", 1800);
+          return;
+        }
         hintCells = [];
         if (!selected) {
           selected = { r: r, c: c };
@@ -1403,11 +2020,20 @@
       })();
 
       /* ---------------- init: playable immediately ---------------- */
+      loadSave();
+      refreshSoundBtn();
+      level = save.unlocked;
       setupLevel();
       started = true;
       busy = false;
       updateHUD();
-      setTimeout(levelIntro, 350);
+      setTimeout(function () {
+        if (save.unlocked > 1) {
+          toast("欢迎回来！记录都在，接着玩第 " + level + " 关「" + config.name + "」", 2800);
+        } else {
+          levelIntro();
+        }
+      }, 350);
     </script>
   </body>
 </html>
